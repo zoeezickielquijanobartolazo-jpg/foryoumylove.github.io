@@ -1,131 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#641e2b">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Happy New Year, My Andu ♡</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="paper-grain" aria-hidden="true"></div>
-  <div class="floating-decor decor-one">✿</div><div class="floating-decor decor-two">♡</div>
-  <div class="floating-decor decor-three">✧</div>
-
-  <section class="screen password-screen" id="passwordScreen">
-    <div class="password-card">
+  <div class="paper-grain"></div>
+  <main id="app">
+    <section class="screen welcome active" id="welcome">
+      <div class="ornament top-ornament">✦　♡　✦</div>
       <div class="seal">A</div>
-      <p class="eyebrow">A little something for you</p>
+      <p class="eyebrow">a little something made with love</p>
       <h1>Happy New Year,<br><em>My Andu</em> ♡</h1>
-      <p class="intro">A tiny secret is waiting behind this little door.</p>
-      <label class="sr-only" for="passwordInput">Our special date</label>
-      <input id="passwordInput" type="password" inputmode="numeric" maxlength="6" placeholder="Our special date" autocomplete="off">
-      <button class="primary-button" id="unlockButton">Open Your Gift ♡</button>
-      <p class="error-message" id="passwordError" aria-live="polite"></p>
-      <span class="tiny-note">made with love, just for you</span>
-    </div>
-  </section>
+      <p class="intro">A little collection of my favorite things, memories, and wishes for you.</p>
+      <button class="primary" data-go="password">Open Your Gift ♡</button>
+      <div class="rose rose-one">❧</div><div class="rose rose-two">❧</div>
+      <div class="ornament bottom-ornament">— with all my love —</div>
+    </section>
 
-  <section class="screen welcome-screen hidden" id="welcomeScreen">
-    <div class="welcome-paper">
-      <p class="eyebrow">A new year, a little more love</p>
-      <h1>Happy New Year,<br><em>My Andu ♡</em></h1>
-      <div class="ornament">❦ ✧ ❦</div>
-      <button class="primary-button" id="enterSiteButton">Come inside ♡</button>
-    </div>
-  </section>
+    <section class="screen password-screen" id="password">
+      <button class="back-link" data-go="welcome">← back</button>
+      <div class="seal">A</div>
+      <p class="eyebrow">a little secret ♡</p>
+      <h2>Enter our special date</h2>
+      <p class="muted">A date that means something to us.</p>
+      <input id="passcode" inputmode="numeric" maxlength="6" placeholder="••••••" aria-label="Password">
+      <p class="error" id="pass-error"></p>
+      <button class="primary" id="unlock">Unlock ♡</button>
+    </section>
 
-  <main id="mainSite" class="hidden">
-    <header class="site-header">
-      <p class="eyebrow">December 31, 2026</p>
-      <h1>For my <em>Andu</em> ♡</h1>
-      <p class="header-subtitle">a little collection of us, and everything I want to say</p>
-      <div class="header-rule">❦</div>
-    </header>
+    <section class="screen menu-screen" id="menu">
+      <div class="menu-heading"><span>♡</span><p class="eyebrow">for my favorite person</p><h2>My little keepsakes</h2><span>♡</span></div>
+      <div class="menu-grid">
+        <button class="menu-card letter-card" data-go="letter"><span class="card-icon">✉</span><b>Our New Year's Letter</b><small>a letter from my heart</small></button>
+        <button class="menu-card notes-card" data-go="notes"><span class="card-icon">♡</span><b>Little Notes</b><small>open one whenever</small></button>
+        <button class="menu-card playlist-card" data-go="playlist"><span class="card-icon">♫</span><b>A Little Playlist</b><small>songs that remind me of us</small></button>
+        <button class="menu-card scrapbook-card" data-go="scrapbook"><span class="card-icon">▧</span><b>Our Scrapbook</b><small>ten pages of memories</small></button>
+      </div>
+      <p class="menu-footer">made especially for you · 2027 ♡</p>
+    </section>
 
-    <nav class="scrapbook-menu" aria-label="Main sections">
-      <button class="menu-card card-letter active" data-section="letter"><span class="card-stamp">A</span><span class="menu-kicker">01 · a letter</span><strong>Our New Year's<br>Letter</strong><span class="card-flower">✿</span></button>
-      <button class="menu-card card-notes" data-section="notes"><span class="card-stamp">♡</span><span class="menu-kicker">02 · little reminders</span><strong>Little<br>Notes</strong><span class="card-flower">❀</span></button>
-      <button class="menu-card card-music" data-section="music"><span class="card-stamp">♪</span><span class="menu-kicker">03 · songs for you</span><strong>A Little<br>Playlist</strong><span class="card-flower">✧</span></button>
-      <button class="menu-card card-scrapbook" data-section="scrapbook"><span class="card-stamp">♡</span><span class="menu-kicker">04 · our memories</span><strong>Our<br>Scrapbook</strong><span class="card-flower">❦</span></button>
-    </nav>
-
-    <section class="content-section active" id="section-letter">
-      <div class="section-heading"><p class="eyebrow">sealed with love</p><h2>To My Andu ♡</h2><p>One long letter, from my heart to yours.</p></div>
-      <article class="long-letter">
-        <div class="letter-top"><span>MY DEAREST ANDU</span><span>✧ 2027 ✧</span></div>
-        <div class="letter-seal">A</div>
-        <div class="letter-body">
-          <p>My love,</p>
-          <h3>How Our Story Began</h3>
+    <section class="screen content-screen" id="letter">
+      <button class="back-link" data-go="menu">← back to menu</button>
+      <article class="letter-paper">
+        <div class="seal small-seal">A</div>
+        <p class="eyebrow">a letter for the new year</p>
+        <h2>To My Andu ♡</h2>
+        <div class="letter-copy">
           <p>One of the things I'm most grateful for this year is meeting you. I still think about how everything started when you first saw me at church, and somehow, you ended up getting my Instagram and messaging me. I even remember you telling me that your friends were laughing because you said I was really beautiful. It's such a small detail, but it's something I'll always remember.</p>
           <p>I never expected that such a simple encounter would lead to something so meaningful. Honestly, trusting someone I met online was never easy for me. But somehow, you came into my life and showed me that there are still people who can genuinely care and have sincere intentions.</p>
-
-          <h3>What Makes Me Grateful for You</h3>
           <p>I'm not always good at putting my feelings into words, but I hope you know how much I appreciate the love you've shown me. You've made me feel that your love is genuine, sincere, and respectful. It's not just through the things you tell me, but also through the way you talk to me, the way you look at me, and the way you treat me.</p>
           <p>I love how you never get tired of complimenting me, reassuring me, and reminding me how beautiful I am, even on days when I don't feel that way about myself. You always make me feel like I'm the prettiest girl in the world, and even when you don't see yourself as handsome, I hope you know that I see you differently. I hope I make you feel just as appreciated and loved as you make me feel.</p>
           <p>I also appreciate your loyalty and the way you carry yourself. You're a gentleman, and I admire how sincere you are with me. I love that we appreciate each other, make each other feel valued, and accept each other for who we truly are.</p>
           <p>I know that neither of us has always experienced being appreciated or treated the way we deserve. That's why I hope we continue giving each other the love, respect, patience, and appreciation that we both deserve. You deserve to feel loved just as much as I do, and I hope I can make you feel that every day.</p>
-
-          <h3>Our Favorite Moments Together</h3>
           <p>Some of my favorite moments with you are the times we get to go out together, especially when we go to church and attend Mass, then spend time with each other afterward. I love how we get to comfort each other, hold hands, and share those little moments together. I don't know how to explain it, but whenever I'm with you, I feel so relaxed and comfortable. I feel like I can be myself around you. I can be jolly, silly, talkative, or just be whoever I want to be, and I know you'll accept me. That's one of the things I love so much about being with you.</p>
           <p>I also love the little things we do together, like playing Roblox. You might not realize how much that means to me, but I genuinely love it because it's something I hadn't really experienced with someone before. I also love playing badminton with you, even though I'm not that good at it. HAHAHA. I love seeing you play your sport, and honestly, I have so much more aura than you. HAHAHA.</p>
           <p>But one memory I'll always treasure is the day you asked me to be your girlfriend. I remember how you prepared fifteen handmade ribbon flowers for me, gave me a letter that you made in the cutest little map-like design, and asked me to be yours. I honestly didn't know what to do at that moment because I was just so, so happy. Seeing you there, looking so cute and handsome while giving me something you made yourself, made that moment even more special. I really loved those flowers and the letter, especially knowing that you put your own time and effort into making them.</p>
           <p>I hope we get to make even more memories like those. I want more church dates, more hangouts, more little adventures, more games together, and more moments where we can simply enjoy each other's company. I want to spend time with you, try new things with you, and experience more of life together. Even the simplest activities become special when I'm doing them with you.</p>
-
-          <h3>Still Learning Each Other</h3>
           <p>I know that we're still learning each other, and I hope we never stop. We're still discovering new things about one another, learning how to understand each other better, and figuring out how to love each other in the ways we both need. I really hope that we'll succeed in doing all of that together. I hope we learn how to overcome our problems and misunderstandings, support one another, and grow together while also chasing our own dreams. I don't expect us to understand everything perfectly right away, but I hope we'll always be willing to learn and make an effort for each other.</p>
           <p>One thing I've learned about you is just how sweet and cute you are. You're so naturally yourself, and I love that about you. You understand me more than you probably realize. Every time I get sad, somehow, you always seem to know what's wrong. Like, how do you always get it right? Huh? HAHAHA. I'm genuinely so proud of you and the way you handle situations when I'm feeling down. I appreciate how patient and understanding you are with me, and how you try to make me feel better even when I don't know how to explain what I'm feeling.</p>
           <p>You also know that I can be a little guarded sometimes. I haven't always found it easy to trust people or feel comfortable opening up, especially because of the way I've seen some people treat others. But with you, I've been learning that love can be different. You've shown me that I can feel understood, respected, and appreciated. And I hope you know how much that means to me.</p>
           <p>But there's also something I want you to learn with me. Whenever you get sad, why do you always try to hide it from me, hmm? I want to understand you, too. I don't want to be the only one who gets comforted. I want you to feel that you can come to me whenever something is bothering you. So promise me one thing: let's always try to fix things together. Let's communicate, listen to each other, and never make each other feel like we have to face our problems alone.</p>
           <p>And now that a new year is coming, I hope this becomes a new year and a new us. Not because I want us to become completely different people, but because I want us to become better for each other. I want us to keep growing, loving, understanding, and supporting one another. I'm so proud of you, of the things you do, and of the person you're becoming. I hope you never forget that. I appreciate you more than I can properly put into words, and I really do love so many things about you. I love you for being you, and I hope we continue choosing to learn and grow with each other.</p>
-
-          <h3>Our Wishes for 2027</h3>
           <p>As we welcome another year, I wish for 2027 to be kind to us. May God bless us, guide us, protect us, and lead us in the right direction together. I look forward to more dates, more hangouts, more church dates, and countless memories we'll make along the way.</p>
           <p>I also wish for people to be kinder to you because you deserve to be treated with love and respect. Most importantly, I pray that my baby feels so much better this year and finds more reasons to smile.</p>
           <p>Promise me that we'll keep choosing each other, even when things get difficult or when we misunderstand one another. I want us to keep growing until we're comfortable being our complete selves around each other, being silly, funny, and accepting each other's flaws without fear of judgment.</p>
           <p>I also wish for you to achieve your own dreams. I hope that one day you'll become the chef you've always wanted to be. I'll always be proud of you, and I want to see you succeed in everything you work hard for.</p>
           <p>Honestly, I don't have many wishes for 2027. All I really want is for us to continue being together until the end. More years, more memories, and more love. Here's to a new year and a better us.</p>
-          <p>Happy New Year, my love. I love you so, so much, Andu. ♡</p>
+          <p class="signoff">Happy New Year, my love. I love you so, so much, Andu. ♡</p>
         </div>
-        <div class="letter-signoff">with all my love <span>♡</span></div>
       </article>
     </section>
 
-    <section class="content-section" id="section-notes">
-      <div class="section-heading"><p class="eyebrow">little things to keep</p><h2>Five Little Notes ♡</h2><p>Tap a sealed letter to open it.</p></div>
-      <div class="notes-grid" id="notesGrid"></div>
-      <div class="note-reader hidden" id="noteReader" aria-live="polite"><button class="close-note" id="closeNote">← Back to notes</button><div class="reader-paper"><div class="reader-seal">A</div><p class="eyebrow">a note for you</p><h3 id="readerTitle"></h3><p id="readerText"></p></div></div>
+    <section class="screen content-screen" id="notes">
+      <button class="back-link" data-go="menu">← back to menu</button>
+      <header class="section-heading"><p class="eyebrow">little reminders for you</p><h2>Open When... ♡</h2><p class="muted">Choose a little letter.</p></header>
+      <div class="notes-grid" id="notes-grid"></div>
+      <article class="note-open hidden" id="note-open"><div class="seal small-seal">A</div><p class="eyebrow" id="note-kicker">a little note</p><h2 id="note-title"></h2><p id="note-body"></p><button class="secondary" id="close-note">Close letter ♡</button></article>
     </section>
 
-    <section class="content-section" id="section-music">
-      <div class="section-heading"><p class="eyebrow">songs that feel like us</p><h2>A Little Playlist for My Andu ♡</h2><p>Tap a song to find and play it.</p></div>
-      <div class="record-player"><div class="record"><div class="record-label">A ♡</div></div><div><p class="eyebrow">SIDE A · OUR LITTLE SOUNDTRACK</p><h3>Press play on a memory</h3><p class="small-copy">Song links open a music search so you can choose the correct recording.</p></div></div>
-      <div class="song-list" id="songList"></div>
+    <section class="screen content-screen" id="playlist">
+      <button class="back-link" data-go="menu">← back to menu</button>
+      <header class="section-heading"><p class="eyebrow">songs that feel like us</p><h2>A Little Playlist for My Andu ♡</h2></header>
+      <div class="playlist-list" id="playlist-list"></div>
+      <p class="muted center">Tap a song to open it on YouTube.</p>
     </section>
 
-    <section class="content-section" id="section-scrapbook">
-      <div class="section-heading"><p class="eyebrow">little pieces of us</p><h2>Our Scrapbook ♡</h2><p>Turn the pages to wander through our memories.</p></div>
-      <div class="album-wrap">
-        <button class="page-arrow" id="prevPage" aria-label="Previous page">‹</button>
-        <div class="album" id="album">
-          <article class="album-page current-page"><span class="page-label">PAGE 01 · THE BEGINNING</span><div class="photo-placeholder"><span>♡</span><small>Add a memory photo here later</small></div><p class="handwriting">Every little beginning led me here.</p><span class="tape tape-a"></span></article>
-          <article class="album-page"><span class="page-label">PAGE 02 · LITTLE MOMENTS</span><div class="photo-placeholder tilted"><span>✿</span><small>Your photo collage goes here</small></div><p class="handwriting">The simplest moments are my favorites.</p><span class="postmark">POST<br>LOVE</span></article>
-          <article class="album-page"><span class="page-label">PAGE 03 · OUR LAUGHS</span><div class="video-placeholder"><span>▶</span><small>Video memory placeholder</small></div><p class="handwriting">A tiny moving memory, saved forever.</p></article>
-          <article class="album-page"><span class="page-label">PAGE 04 · CHURCH DATES</span><div class="photo-placeholder tilted-left"><span>♡</span><small>Add a church-date photo here</small></div><p class="handwriting">More Sundays, more stories, more us.</p></article>
-          <article class="album-page"><span class="page-label">PAGE 05 · JUST YOU</span><div class="video-placeholder"><span>▶</span><small>Another video memory placeholder</small></div><p class="handwriting">I hope we never run out of memories.</p></article>
-          <article class="album-page"><span class="page-label">PAGE 06 · TO BE CONTINUED</span><div class="photo-placeholder"><span>❦</span><small>More memories waiting to be added</small></div><p class="handwriting">Here's to everything still ahead. ♡</p></article>
-        </div>
-        <button class="page-arrow" id="nextPage" aria-label="Next page">›</button>
-      </div>
-      <p class="page-count" id="pageCount">Page 1 of 6</p>
-      <p class="asset-note">The scrapbook layout is ready. Your actual photo collages and video files still need to be added to the repository before they can appear here.</p>
+    <section class="screen content-screen scrapbook-screen" id="scrapbook">
+      <button class="back-link" data-go="menu">← back to menu</button>
+      <header class="section-heading"><p class="eyebrow">our little collection</p><h2>The Memory Scrapbook ♡</h2><p class="muted">Ten little pages, filled with pieces of us.</p></header>
+      <div class="book-nav"><button class="secondary" id="prev-page">← Previous</button><span id="page-count">Page 1 of 10</span><button class="secondary" id="next-page">Next →</button></div>
+      <div id="scrapbook-page" class="scrapbook-page"></div>
+      <p class="scrap-hint">♡ Every page holds a little memory ♡</p>
     </section>
-
-    <footer class="site-footer"><div>❦</div><p>made with love, for my Andu</p><span>2027 · always a little more us ♡</span></footer>
   </main>
   <script src="script.js"></script>
 </body>
